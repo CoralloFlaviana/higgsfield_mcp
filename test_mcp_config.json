@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "higgsfield-test": {
+      "command": "python",
+      "args": ["-m", "higgsfield_mcp.server", "--transport", "stdio"],
+      "env": {
+        "HF_API_KEY": "REPLACE_WITH_KEY_ID",
+        "HF_API_SECRET": "REPLACE_WITH_KEY_SECRET"
+      }
+    }
+  }
+}

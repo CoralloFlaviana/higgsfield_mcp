@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "higgsfield-mcp"
+version = "0.2.0"
+description = "MCP server for Higgsfield AI API - text-to-image, image-to-video, and speech-to-video generation"
+authors = [
+    { name = "Higgsfield MCP Contributors" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0,<2",
+    "httpx>=0.27.0,<0.29.0",
+    "higgsfield-client>=0.2.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "starlette>=0.37.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+]
+
+[project.scripts]
+higgsfield-mcp = "higgsfield_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/higgsfield_mcp"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
