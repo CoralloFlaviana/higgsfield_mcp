@@ -23,7 +23,7 @@ load_dotenv()
 
 app = Server("higgsfield-mcp")
 
-DEFAULT_IMAGE_MODEL = "bytedance/seedream/v4/text-to-image"
+DEFAULT_IMAGE_MODEL = "higgsfield-ai/soul/v2/standard"
 DEFAULT_WAIT_SECONDS = 300
 
 _client: Optional[AsyncClient] = None
@@ -98,7 +98,7 @@ async def list_tools() -> list[Tool]:
             name="run_model",
             description=(
                 "Run any Higgsfield model/application (image, video, speech, ...). "
-                "'application' is the model path, e.g. 'bytedance/seedream/v4/text-to-image'; "
+                "'application' is the model path, e.g. 'higgsfield-ai/soul/v2/standard'; "
                 "'arguments' is the JSON body that model expects. Returns the final result "
                 "(with output URLs) or a request_id if wait=false / timed out."
             ),
@@ -123,8 +123,8 @@ async def list_tools() -> list[Tool]:
                 "properties": {
                     "prompt": {"type": "string"},
                     "model": {"type": "string", "default": DEFAULT_IMAGE_MODEL},
-                    "resolution": {"type": "string", "default": "2K"},
-                    "aspect_ratio": {"type": "string", "default": "16:9"},
+                    "resolution": {"type": "string", "description": "Optional; only sent if set (valid values depend on the model)"},
+                    "aspect_ratio": {"type": "string", "default": "1:1"},
                     "extra": {"type": "object", "description": "Additional model arguments"},
                     **wait_props,
                 },
@@ -195,8 +195,8 @@ async def call_tool(name: str, arguments: Any) -> list[TextContent]:
         if name == "generate_image":
             args = {
                 "prompt": arguments["prompt"],
-                "resolution": arguments.get("resolution", "2K"),
-                "aspect_ratio": arguments.get("aspect_ratio", "16:9"),
+                "aspect_ratio": arguments.get("aspect_ratio", "1:1"),
+                **({"resolution": arguments["resolution"]} if arguments.get("resolution") else {}),
                 **(arguments.get("extra") or {}),
             }
             return _text(await _run(

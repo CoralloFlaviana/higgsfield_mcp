@@ -26,11 +26,11 @@ higgsfield-mcp --transport stdio    # stdio, for local MCP clients
 
 ## 5. Use
 Ask your client e.g. "Generate an image of a lake at sunset". It calls `generate_image`
-(Seedream v4). For any other model use `run_model` with the model path and its arguments:
+(Soul v2). For any other model use `run_model` with the model path and its arguments:
 
 ```json
 {
-  "application": "bytedance/seedream/v4/text-to-image",
+  "application": "higgsfield-ai/soul/v2/standard",
   "arguments": {"prompt": "A serene lake at sunset", "resolution": "2K", "aspect_ratio": "16:9"}
 }
 ```
